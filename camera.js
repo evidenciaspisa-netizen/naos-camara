@@ -17,7 +17,39 @@ function sealCaption(){$('sello').textContent=sealSelected?'✓ Próxima foto: L
 function qualityCaption(){$('modo').textContent=docMode?'📄 Documento HD · 2560 px / 95 %':'📦 Mercancía · 1920 px / 90 %';}
 function signal(){try{navigator.vibrate?.(70)}catch(_){}}
 
+// V32.2 — bloquea visualmente el visor mientras NAOS confirma el dato.
+// Se mantienen el stream y el lector activos; las lecturas ya están
+// descartadas por el guard pending/exception hasta recibir respuesta.
+let naosEsperaPanel=null,naosEsperaTitulo=null,naosEsperaDetalle=null,naosEsperaAyuda=null;
+function actualizarVisorEspera(){
+ const bloqueado=!ended&&(!!pending||(mode==='scan'&&!!exception));
+ if(!bloqueado){
+  if(naosEsperaPanel)naosEsperaPanel.hidden=true;
+  return;
+ }
+ if(!naosEsperaPanel){
+  const visor=$('visor');visor.style.position='relative';visor.style.isolation='isolate';
+  const panel=document.createElement('div');panel.id='naosEsperaPanel';
+  panel.setAttribute('role','status');panel.setAttribute('aria-live','polite');panel.setAttribute('aria-atomic','true');
+  Object.assign(panel.style,{position:'absolute',inset:'0',zIndex:'1000',background:'#102538',color:'#e8f2ff',display:'flex',flexDirection:'column',alignItems:'center',justifyContent:'safe center',padding:'12px',gap:'8px',textAlign:'center',overflowWrap:'anywhere',overflowY:'auto'});
+  const label=document.createElement('strong');label.textContent='⏳ ESPERA';Object.assign(label.style,{color:'#f4a10b',fontSize:'19px',letterSpacing:'.06em'});
+  const titulo=document.createElement('strong');Object.assign(titulo.style,{fontSize:'clamp(20px,5vw,30px)',lineHeight:'1.15'});
+  const detalle=document.createElement('div');Object.assign(detalle.style,{color:'#ffd38d',fontWeight:'700',fontSize:'18px',maxWidth:'100%'});
+  const ayuda=document.createElement('div');Object.assign(ayuda.style,{color:'#c7d9e8',fontSize:'15px',lineHeight:'1.35',maxWidth:'320px'});
+  panel.append(label,titulo,detalle,ayuda);visor.appendChild(panel);
+  naosEsperaPanel=panel;naosEsperaTitulo=titulo;naosEsperaDetalle=detalle;naosEsperaAyuda=ayuda;
+ }
+ const foto=pending?.type==='photo';
+ const fuera=!!exception&&!pending;
+ const entrega=mode==='scan'?String(pending?.data?.delivery||exception||''):'';
+ naosEsperaTitulo.textContent=fuera?'CONFIRMA LA EXCEPCIÓN':esperaAgotada?'ESPERANDO CONFIRMACIÓN':foto?'GUARDANDO FOTOGRAFÍA':'VALIDANDO DELIVERY';
+ naosEsperaDetalle.textContent=entrega;naosEsperaDetalle.hidden=!entrega;
+ naosEsperaAyuda.textContent=fuera?'Confirma u omite el delivery con los botones de abajo.':esperaAgotada?'Espera o usa Reintentar envío. No repitas la captura.':foto?'Espera antes de tomar otra fotografía.':'No escanees otro código hasta que vuelva a aparecer la cámara.';
+ $('visor').hidden=false;naosEsperaPanel.hidden=false;
+}
+
 function buttons(){
+ actualizarVisorEspera();
  const live=connected&&!ended&&!pending&&!backupNeeded&&!capturing&&!starting;
  toggle('activar',live&&!stream&&!scannerStarted&&accepted<limit&&!exception);
  toggle('modo',live&&mode!=='scan'&&!!stream&&photoAvailable()&&!sealSelected);
