@@ -8,11 +8,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>NAOS · Cámara</title>
 <link rel="stylesheet" href="camera.css?v=31">
-<script defer src="camera.js?v=31"></script>
+<style>
+#visor.naos-visor-ocupado > #reader,
+#visor.naos-visor-ocupado > #video,
+#visor.naos-visor-ocupado > #zoomBox {
+  opacity:0 !important;
+  visibility:hidden !important;
+  pointer-events:none !important;
+}
+</style>
+<script defer src="camera.js?v=33"></script>
 </head>
 <body>
 <main>
- <header><div><strong>NAOS · CÁMARA</strong><h1 id="titulo">Conectando con el formulario</h1></div><span id="contador" hidden></span></header>
+ <header><div><strong id="naosVersion">NAOS · CÁMARA</strong><h1 id="titulo">Conectando con el formulario</h1></div><span id="contador" hidden></span></header>
  <p id="estado" role="status" aria-live="polite">Esperando conexión segura con NAOS…</p>
  <section id="visor" hidden>
   <div id="reader" hidden></div>

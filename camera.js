@@ -1,6 +1,7 @@
 'use strict';
 // NAOS camera companion v29. No storage, analytics, uploads or Apps Script credentials.
 const CH='naos-camera-v30', $=id=>document.getElementById(id);
+const marcaVersion=$('naosVersion');if(marcaVersion)marcaVersion.textContent='NAOS · CÁMARA V33';
 const p=new URLSearchParams(location.hash.slice(1));
 const nonce=p.get('n')||'', parentOrigin=p.get('o')||'', requested=p.get('m')||'';
 const parent=window.opener;
@@ -23,6 +24,9 @@ function signal(){try{navigator.vibrate?.(70)}catch(_){}}
 let naosEsperaPanel=null,naosEsperaTitulo=null,naosEsperaDetalle=null,naosEsperaAyuda=null;
 function actualizarVisorEspera(){
  const bloqueado=!ended&&(!!pending||(mode==='scan'&&!!exception));
+ // Ocultar la imagen del lector/video en sí, no depender de superponer el aviso.
+ // La opacidad y visibilidad conservan las dimensiones y el stream de cámara.
+ $('visor').classList.toggle('naos-visor-ocupado',bloqueado);
  if(!bloqueado){
   if(naosEsperaPanel)naosEsperaPanel.hidden=true;
   return;
