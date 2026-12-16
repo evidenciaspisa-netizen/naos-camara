@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>NAOS · Cámara</title>
+<link rel="stylesheet" href="camera.css?v=31">
+<script defer src="camera.js?v=31"></script>
+</head>
+<body>
+<main>
+ <header><div><strong>NAOS · CÁMARA</strong><h1 id="titulo">Conectando con el formulario</h1></div><span id="contador" hidden></span></header>
+ <p id="estado" role="status" aria-live="polite">Esperando conexión segura con NAOS…</p>
+ <section id="visor" hidden>
+  <div id="reader" hidden></div>
+  <video id="video" playsinline autoplay muted hidden></video>
+  <div id="zoomBox" hidden><label for="zoom">🔎 Acercamiento <span id="zoomValor"></span></label><input id="zoom" type="range"></div>
+ </section>
+ <div id="acciones">
+  <button id="activar" hidden>📷 Activar cámara</button>
+  <button id="modo" class="secondary" hidden>Modo mercancía</button>
+  <button id="sello" class="secondary" hidden>Marcar próxima foto como layout sellado</button>
+  <button id="capturar" hidden>📸 Capturar foto</button>
+  <button id="archivo" class="secondary" hidden>📁 Seleccionar foto de un código</button>
+  <input id="inputArchivo" type="file" accept="image/*" hidden>
+  <section id="excepcion" hidden aria-label="Excepción de programación">
+   <strong>⚠ Fuera de programación</strong>
+   <p id="excepcionTexto"></p>
+   <div class="exacciones"><button id="omitirEx" class="secondary">Omitir</button><button id="confirmarEx">Agregar de todas formas</button></div>
+  </section>
+  <button id="reintentar" class="secondary" hidden>Reintentar envío</button>
+  <button id="sinConfirmar" class="secondary" hidden>Volver sin confirmación</button>
+  <a id="respaldo" class="button secondary" hidden download="evidencia-naos.jpg">Descargar respaldo de la foto</a>
+  <button id="volver" class="secondary">Volver a NAOS</button>
+ </div>
+ <p class="nota" id="nota">Este módulo procesa las imágenes en tu navegador. No solicita credenciales ni las envía a un servidor externo.</p>
+ </main>
+<dialog id="naosConfirm" aria-labelledby="naosConfirmTitle">
+ <section class="confirm-card">
+  <strong id="naosConfirmTitle">Regresar a NAOS</strong>
+  <p id="naosConfirmMessage"></p>
+  <div class="exacciones"><button id="naosConfirmNo" class="secondary">Seguir aquí</button><button id="naosConfirmYes">Volver a NAOS</button></div>
+ </section>
+</dialog>
+</body>
+</html>

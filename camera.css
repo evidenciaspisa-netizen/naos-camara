@@ -1,0 +1,22 @@
+:root{color-scheme:dark;--ink:#e8f2ff;--navy:#081724;--panel:#102a40;--line:#40617b;--gold:#f4a10b;--ok:#82e6b7;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--navy);color:var(--ink)}[hidden]{display:none!important}
+main{max-width:780px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px max(20px,env(safe-area-inset-bottom));min-height:100dvh;display:flex;flex-direction:column;gap:12px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}header strong{letter-spacing:.07em;color:var(--gold);font-size:13px}h1{font-size:clamp(21px,5vw,29px);margin:5px 0 0;line-height:1.15}#contador{padding:8px 11px;border:1px solid var(--line);border-radius:10px;font-weight:bold;white-space:nowrap}
+#estado{margin:0;line-height:1.45;min-height:2.8em;padding:10px 12px;border:1px solid var(--line);background:var(--panel);border-radius:10px;font-size:15px;overflow-wrap:anywhere}
+#estado.ok{color:var(--ok);border-color:#429e7a}#estado.warn{color:#ffd38d;border-color:#e0a140}
+#visor{flex:1;min-height:120px;display:flex;flex-direction:column;justify-content:center;gap:7px;background:#061019;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#reader{width:100%;max-width:100%;min-height:180px;overflow:hidden}#reader video{max-width:100%;max-height:60dvh;object-fit:contain}
+#video{width:100%;display:block;max-height:62dvh;object-fit:contain;background:#000;min-height:180px}
+#zoomBox{padding:12px}#zoomBox label{display:flex;justify-content:space-between;font-weight:600}#zoom{width:100%;accent-color:var(--gold)}
+#acciones{display:grid;gap:9px}button,.button{font:inherit;min-height:54px;font-weight:750;border-radius:12px;width:100%;padding:13px;border:1px solid var(--gold);background:var(--gold);color:#071724;text-align:center;cursor:pointer;text-decoration:none}button.secondary,.button.secondary{background:#26455f;color:#fff;border-color:#537a98}button:disabled{opacity:.5;cursor:not-allowed}
+.nota{margin:0;font-size:12px;line-height:1.4;color:#a9c0d2}
+
+#excepcion{background:#30271a;border:1px solid #e0a140;border-radius:12px;padding:12px;color:#ffe0ae}
+#excepcion p{margin:8px 0 12px;overflow-wrap:anywhere}
+.exacciones{display:grid;grid-template-columns:1fr 1.5fr;gap:8px}
+#sello{border-color:#bda565}
+
+#naosConfirm{width:min(92vw,540px);padding:0;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#naosConfirm::backdrop{background:rgba(2,11,20,.85)}
+.confirm-card{padding:20px}.confirm-card strong{font-size:20px}
+.confirm-card p{line-height:1.5;color:#d3e0ef;margin:12px 0 18px}
