@@ -25,7 +25,7 @@ function buttons(){
  toggle('capturar',live&&mode!=='scan'&&!!stream&&photoAvailable());
  toggle('archivo',live&&mode==='scan'&&!scannerStarted&&!exception&&accepted<limit);
  toggle('excepcion',live&&!!exception);
- toggle('reintentar',!!pending);toggle('sinConfirmar',!!pending&&esperaAgotada);$('volver').disabled=starting||capturing||!!pending;
+ toggle('reintentar',!!pending&&esperaAgotada);toggle('sinConfirmar',!!pending&&esperaAgotada);$('volver').disabled=starting||capturing||!!pending;
  count();sealCaption();qualityCaption();
 }
 function clearBackup(){if(backupURL){URL.revokeObjectURL(backupURL);backupURL='';}toggle('respaldo',false);}
